@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pondok Pesantren Al-Istiqomah Purwojati</title>
+<title>Donasi Orang Tua Asuh Santri — Al-Istiqomah Purwojati</title>
 <meta name="claude:search" content="Website pondok pesantren dengan program orang tua asuh santri, galeri kegiatan, dan rekap data santri per jenjang. Pengunjung melihat papan lembar asuh bulan ini, memilih jumlah lembar infak, lalu membayar lewat QRIS dan mengabari admin di WhatsApp. Bernuansa hijau dan emas, mirip halaman donasi atau sponsor anak asuh.">
-<meta name="description" content="Program orang tua asuh santri, galeri kegiatan, dan data santri Pondok Pesantren Al-Istiqomah Purwojati, Banyumas.">
-<meta property="og:title" content="Pondok Pesantren Al-Istiqomah Purwojati">
-<meta property="og:description" content="Program orang tua asuh santri, galeri kegiatan, dan data santri Pondok Pesantren Al-Istiqomah Purwojati, Banyumas.">
+<meta name="description" content="Jadi orang tua asuh santri Pondok Pesantren Al-Istiqomah Purwojati. 1 lembar Rp50.000, 9 lembar menanggung 1 santri per bulan. Bayar lewat QRIS.">
+<meta property="og:title" content="Donasi Orang Tua Asuh Santri — Al-Istiqomah Purwojati">
+<meta property="og:description" content="Jadi orang tua asuh santri Pondok Pesantren Al-Istiqomah Purwojati. 1 lembar Rp50.000, 9 lembar menanggung 1 santri per bulan. Bayar lewat QRIS.">
 <meta property="og:image" content="img/logo.png">
 <meta name="theme-color" content="#0d5c33">
 <link rel="icon" href="img/logo.png">
@@ -19,55 +19,36 @@
 <body data-page="beranda">
 <div id="site-header"></div>
 <main>
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow"><svg class="ico"><use href="#i-pin"/></svg>Purwojati, Banyumas</span>
-      <h1>Bersama menanggung <em>pendidikan santri</em> Al-Istiqomah.</h1>
-      <p class="lead">Pondok Pesantren Al-Istiqomah membina santri dari Taman Anak hingga Tsanawiyah di Komplek Masjid Jamilah, Karangtalun Lor. Lewat program orang tua asuh, siapa pun bisa ikut menanggung kebutuhan bulanan santri mulai <b class="num" id="hLembar">Rp50.000</b>.</p>
-      <div class="figs">
-        <div class="fig-n"><b class="num" id="fTotal">–</b><span>santri di 4 jenjang</span></div>
-        <div class="fig-n"><b class="num" id="fAsuh">–</b><span>santri asuh</span></div>
-        <div class="fig-n"><b class="num" id="fPct">–</b><span>kebutuhan bulan ini</span></div>
-      </div>
-      <div class="ctas">
-        <a class="btn btn-gold" href="asuh.html#bayar"><svg class="ico"><use href="#i-heart"/></svg>Ambil Lembar Asuh</a>
-        <a class="btn btn-ghost" href="asuh.html">Tentang Program<svg class="ico"><use href="#i-arrow"/></svg></a>
-      </div>
+<section class="give" id="pilih">
+  <div class="wrap give-in">
+    <div class="give-head">
+      <h1>Jadi orang tua asuh santri</h1>
+      <p><b class="num" id="hHarga">Rp50.000</b> per lembar. <b>9 lembar</b> menanggung 1 santri selama sebulan.</p>
+      <div class="month" aria-live="polite"><div class="bar"><i id="mBar"></i></div><span id="mTxt">Memuat…</span></div>
     </div>
-    <div class="board" aria-label="Papan lembar asuh bulan ini">
-      <div class="board-h"><div><b id="bTitle">Lembar asuh bulan ini</b><span id="bSub">Memuat…</span></div><span class="board-pct num" id="bPct">0%</span></div>
-      <div class="bar"><i id="bBar"></i></div>
-      <div class="lgrid" id="lgrid"></div>
-      <div class="board-f"><span>Terkumpul <b class="num" id="bIn">–</b></span><span>Kebutuhan <b class="num" id="bNeed">–</b></span></div>
+
+    <div class="picker">
+      <div class="seg" id="seg" role="radiogroup" aria-label="Jenis donasi"></div>
+      <div class="opts" id="opts" role="radiogroup" aria-label="Jumlah lembar"></div>
+      <div class="custom">
+        <span>Jumlah lain</span>
+        <div class="stepper"><button type="button" id="cMin" aria-label="Kurangi lembar">−</button><output id="cOut">1</output><button type="button" id="cPlus" aria-label="Tambah lembar">+</button><span>lembar</span></div>
+      </div>
+      <div class="paybar">
+        <div><span id="pLbl">Total</span><b class="num" id="pTotal">Rp50.000</b></div>
+        <button class="btn btn-gold" type="button" id="goPay"><svg class="ico"><use href="#i-heart"/></svg>Donasi sekarang</button>
+      </div>
+      <p class="fine" style="text-align:center">Infak dibagi rata untuk semua santri asuh. <a href="asuh.html">Lihat laporan &amp; aturan</a></p>
     </div>
-  </div>
-</section>
-
-<section class="band white">
-  <div class="wrap">
-    <div class="head"><div><h2>Santri per jenjang</h2><p>Rekap jumlah santri yang belajar di pondok saat ini.</p></div><a class="btn btn-line btn-sm" href="santri.html">Lihat data santri<svg class="ico"><use href="#i-arrow"/></svg></a></div>
-    <div class="cols4" id="jsum"></div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="head"><div><h2>Kegiatan santri</h2><p>Dokumentasi keseharian belajar, ibadah, dan kegiatan di pondok.</p></div><a class="btn btn-line btn-sm" href="galeri.html">Lihat galeri<svg class="ico"><use href="#i-arrow"/></svg></a></div>
-    <div class="ggrid" id="ggrid"></div>
   </div>
 </section>
 
 <section class="band white">
   <div class="wrap">
     <div class="cols3">
-      <div class="tile"><span class="big num" id="tLembar">Rp50.000</span><b>1 lembar asuh</b><p>Ambil berapa pun lembar yang Anda mampu, sekali atau rutin tiap bulan.</p></div>
-      <div class="tile"><span class="big num" id="tNeed">Rp450.000</span><b>Kebutuhan 1 santri</b><p>Setiap santri asuh membutuhkan 9 lembar per bulan.</p></div>
-      <div class="tile"><span class="big">Bagi rata</span><b>Untuk semua santri asuh</b><p>Seluruh infak yang terkumpul tiap bulan dibagi rata ke semua santri asuh.</p></div>
-    </div>
-    <div class="cta-band" style="margin-top:28px">
-      <div><h2>Ikut menjadi orang tua asuh</h2><p>Pilih jumlah lembar, scan QRIS, lalu kabari admin lewat WhatsApp.</p></div>
-      <a class="btn btn-gold" href="asuh.html#bayar"><svg class="ico"><use href="#i-heart"/></svg>Ambil Lembar Asuh</a>
+      <a class="tile link" href="asuh.html"><b>Laporan bulanan</b><p>Berapa yang terkumpul dan diterima tiap santri setiap bulan.</p></a>
+      <a class="tile link" href="santri.html"><b>Data santri</b><p>Jumlah santri per jenjang, dari TA hingga Tsanawiyah.</p></a>
+      <a class="tile link" href="galeri.html"><b>Galeri kegiatan</b><p>Keseharian belajar dan ibadah santri di pondok.</p></a>
     </div>
   </div>
 </section>
@@ -77,32 +58,35 @@
 <script src="assets/site.js"></script>
 <script>
 {
-  const { C, $, esc, rp, num, NEED, load, bulanIni, bulanLabel, lembarGrid, galleryGrid } = APP;
-  $("#hLembar").textContent = rp(C.hargaLembar);
-  $("#tLembar").textContent = rp(C.hargaLembar);
-  $("#tNeed").textContent = rp(NEED);
-  Promise.all([load("santriAsuh"), load("rekap"), load("laporan"), load("galeri").catch(() => [])]).then(([sa, rk, lp, gl]) => {
+  const { C, $, $$, esc, rp, NEED, load, bulanIni, bulanLabel, openPay } = APP;
+  const H = C.hargaLembar, L = C.lembarPerSantri;
+  const OPTS = [1, 2, 3, 5, L, L * 2];
+  let n = 3, per = "bulanan";
+  $("#hHarga").textContent = rp(H);
+  $("#seg").innerHTML = C.periode.map(p => `<button type="button" role="radio" data-p="${esc(p.id)}">${esc(p.label)}</button>`).join("");
+  $("#opts").innerHTML = OPTS.map(q => `<button type="button" role="radio" class="opt" data-q="${q}"><b class="num">${q} lembar</b><span class="num">${rp(q * H)}</span>${q % L === 0 ? `<em>${q / L} santri penuh</em>` : ""}</button>`).join("");
+  function draw() {
+    const p = C.periode.find(x => x.id === per), total = n * H * p.bulan;
+    $$("#seg button").forEach(b => { const on = b.dataset.p === per; b.setAttribute("aria-checked", on); });
+    $$("#opts .opt").forEach(b => { const on = +b.dataset.q === n; b.setAttribute("aria-checked", on); });
+    $$("#opts .opt span").forEach((s, i) => s.textContent = rp(OPTS[i] * H) + (per === "sekali" ? "" : "/bln"));
+    $("#cOut").textContent = n;
+    $("#pLbl").textContent = p.bulan > 1 ? `Total ${p.bulan} bulan` : per === "bulanan" ? "Per bulan" : "Total";
+    $("#pTotal").textContent = rp(total);
+  }
+  $("#seg").onclick = e => { const b = e.target.closest("[data-p]"); if (b) { per = b.dataset.p; draw(); } };
+  $("#opts").onclick = e => { const b = e.target.closest("[data-q]"); if (b) { n = +b.dataset.q; draw(); } };
+  $("#cMin").onclick = () => { n = Math.max(1, n - 1); draw(); };
+  $("#cPlus").onclick = () => { n = Math.min(99, n + 1); draw(); };
+  $("#goPay").onclick = () => openPay(n, per);
+  draw();
+
+  Promise.all([load("santriAsuh"), load("laporan")]).then(([sa, lp]) => {
     const santri = sa.filter(s => (s.aktif || "ya").toLowerCase() !== "tidak");
     const h = bulanIni(lp, santri.length);
-    const total = rk.reduce((a, r) => a + num(r.putra) + num(r.putri), 0);
-    $("#fTotal").textContent = total;
-    $("#fAsuh").textContent = santri.length;
-    $("#fPct").textContent = h.pct + "%";
-    $("#bTitle").textContent = "Lembar asuh " + bulanLabel(h.bulan);
-    $("#bSub").textContent = `${Math.min(h.lembar, h.target)} dari ${h.target} lembar terpenuhi${h.isNow ? "" : " (laporan terakhir)"}`;
-    $("#bPct").textContent = h.pct + "%";
-    requestAnimationFrame(() => $("#bBar").style.width = h.pct + "%");
-    $("#bIn").textContent = rp(h.terkumpul);
-    $("#bNeed").textContent = rp(h.kebutuhan);
-    lembarGrid($("#lgrid"), h, santri);
-    $("#jsum").innerHTML = C.jenjang.map(j => {
-      const rows = rk.filter(r => r.jenjang === j);
-      const t = rows.reduce((a, r) => a + num(r.putra) + num(r.putri), 0);
-      const asuh = santri.filter(s => s.jenjang === j).length;
-      return `<a class="jcard" href="santri.html#${encodeURIComponent(j)}" style="text-decoration:none"><h3>${esc(j)}</h3><span class="ket">${esc(C.jenjangKet[j] || "")}</span><div class="jtot"><b class="num">${t}</b><span>santri</span></div>${asuh ? `<span class="asuhtag">${asuh} santri asuh</span>` : ""}</a>`;
-    }).join("");
-    galleryGrid($("#ggrid"), gl.map((g, i) => ({ ...g, _i: i })).slice(0, 6));
-  }).catch(() => { $("#bSub").textContent = "Data belum bisa dimuat."; });
+    $("#mTxt").innerHTML = `${esc(bulanLabel(h.bulan))}: <b class="num">${Math.min(h.lembar, h.target)} dari ${h.target}</b> lembar terpenuhi untuk ${h.n} santri`;
+    requestAnimationFrame(() => $("#mBar").style.width = h.pct + "%");
+  }).catch(() => { $("#mTxt").textContent = ""; });
 }
 </script>
 </body>

@@ -24,14 +24,14 @@
   </svg>`);
 
   /* ---------- Header & footer ---------- */
-  const NAV = [["index.html", "beranda", "Beranda"], ["santri.html", "santri", "Data Santri"], ["galeri.html", "galeri", "Galeri"], ["asuh.html", "asuh", "Orang Tua Asuh"]];
+  const NAV = [["index.html", "beranda", "Donasi"], ["asuh.html", "asuh", "Laporan & Aturan"], ["santri.html", "santri", "Data Santri"], ["galeri.html", "galeri", "Galeri"]];
   const h = $("#site-header");
   if (h) h.outerHTML = `
   <header class="top">
     <div class="wrap">
       <a class="logo" href="index.html"><img src="img/logo.png" alt="Logo pondok" width="44" height="44"><span><b>${esc(C.pendek)}</b><small>Pondok Pesantren</small></span></a>
       <nav class="nav" id="nav" aria-label="Menu utama">${NAV.map(([href, id, label]) => `<a href="${href}"${PAGE === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
-      <a class="btn btn-gold btn-sm" href="asuh.html#bayar"><svg class="ico"><use href="#i-heart"/></svg><span>Jadi Orang Tua Asuh</span></a>
+      <a class="btn btn-gold btn-sm" href="index.html#pilih"><svg class="ico"><use href="#i-heart"/></svg><span>Donasi</span></a>
       <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><svg class="ico"><use href="#i-menu"/></svg></button>
     </div>
   </header>`;
@@ -137,5 +137,39 @@
 
   $$(".sample").forEach(el => el.hidden = !C.dataContoh);
 
-  window.APP = { C, $, $$, esc, rp, num, NEED, load, hitung, bulanIni, bulanLabel, lembarGrid, galleryGrid, ph, foto, toast, ymNow };
+  /* ---------- Layar bayar (dipakai halaman Donasi) ---------- */
+  let payLast = null;
+  function openPay(n, perId) {
+    const p = C.periode.find(x => x.id === perId) || C.periode[0];
+    const total = n * C.hargaLembar * p.bulan;
+    if (!$("#pay")) {
+      document.body.insertAdjacentHTML("beforeend", `<div class="modal" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT" hidden>
+        <div class="sheet"><div class="sheet-h"><b id="payT">Bayar donasi</b><button class="x" type="button" id="payX" aria-label="Tutup">×</button></div><div class="sheet-b" id="payB"></div></div></div>`);
+      const close = () => { $("#pay").hidden = true; document.body.style.overflow = ""; payLast && payLast.focus(); };
+      $("#payX").onclick = close;
+      $("#pay").addEventListener("click", e => { if (e.target.id === "pay") close(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#pay").hidden) close(); });
+    }
+    const msg = nama => `Assalamu'alaikum. Saya sudah berdonasi untuk Orang Tua Asuh Santri.\n${nama ? `Nama: ${nama}\n` : ""}Jumlah: ${n} lembar (${rp(n * C.hargaLembar)}${p.id === "sekali" ? "" : "/bulan"})\nPilihan: ${p.label}\nTotal dibayar: ${rp(total)}\nBukti pembayaran saya lampirkan.`;
+    $("#payB").innerHTML = `
+      <div class="amt"><div><span style="font-size:13px;color:var(--muted)">${n} lembar · ${esc(p.label)}</span><b class="num" style="display:block">${rp(total)}</b></div><button class="copybtn" type="button" data-copy="${total}">Salin</button></div>
+      <div class="step"><span>1</span><div><b>Scan QRIS, masukkan nominal di atas</b>
+        ${C.qris ? `<div class="qris"><img src="${esc(C.qris)}" alt="QRIS donasi orang tua asuh" width="240" height="280"></div>` : ""}
+        <details class="tip"><summary>Atau transfer ke rekening</summary>
+          <div class="acc" style="margin-bottom:10px"><div><span>${esc(C.bank)} · a.n. ${esc(C.namaRekening)}</span><b class="num">${esc(C.rekening)}</b></div><button class="copybtn" type="button" data-copy="${esc(String(C.rekening).replace(/\s/g, ""))}">Salin</button></div>
+          ${p.id === "bulanan" ? `<p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">Agar tidak lupa, atur <b>transfer terjadwal bulanan</b> ke rekening ini di aplikasi bank Anda.</p>` : ""}
+        </details></div></div>
+      <div class="step"><span>2</span><div><b>Kabari admin</b>
+        <input class="inp" id="payNm" autocomplete="name" placeholder="Nama Anda (boleh dikosongkan)" aria-label="Nama untuk dicatat">
+        ${C.waAdmin ? `<a class="btn btn-wa" id="payWa" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Saya sudah bayar</a>` : `<p class="warn">Nomor WhatsApp admin belum diatur di <b>assets/config.js</b>.</p>`}
+      </div></div>
+      <p class="fine">Penerima: <b>${esc(C.namaRekening)}</b>. Kami tidak pernah meminta transfer lewat nomor lain.</p>`;
+    const setWa = () => { const b = $("#payWa"); if (b) b.href = `https://wa.me/${C.waAdmin}?text=${encodeURIComponent(msg($("#payNm").value.trim()))}`; };
+    $("#payNm").addEventListener("input", setWa); setWa();
+    payLast = document.activeElement;
+    $("#pay").hidden = false; document.body.style.overflow = "hidden";
+    setTimeout(() => $("#payX").focus(), 30);
+  }
+
+  window.APP = { C, $, $$, esc, rp, num, NEED, load, hitung, bulanIni, bulanLabel, lembarGrid, galleryGrid, ph, foto, toast, ymNow, openPay };
 })();

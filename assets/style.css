@@ -8,17 +8,19 @@ LAYOUT  header hijau → hero hijau penuh → section bergantian putih / hijau m
 */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#f5f8f6,#0b1a12);
+  --bg:light-dark(#f2f7f3,#07140d);
   --card:light-dark(#ffffff,#11251a);
   --ink:light-dark(#10231a,#e7f1eb);
   --muted:light-dark(#4b5e55,#a6bcb0);
   --line:light-dark(#d8e4dc,#22402f);
-  --green:light-dark(#0d5c33,#34ad6b);
-  --green-2:light-dark(#14814a,#45c381);
-  --green-soft:light-dark(#e8f3ec,#163323);
-  --deep:#0b4a29;
-  --gold:#e3a812;
-  --gold-soft:light-dark(#fdf4dc,#3a2e0c);
+  --green:light-dark(#08703f,#3ccf7f);
+  --green-2:light-dark(#0b9150,#5fe39a);
+  --green-soft:light-dark(#e3f7ea,#12301f);
+  --deep:#04301f;
+  --coral:#ff5d3a;
+  --coral-soft:light-dark(#ffe8e1,#3a1a12);
+  --gold:#ffc61a;
+  --gold-soft:light-dark(#fff4cc,#3a2e0c);
   --gold-ink:light-dark(#7a5600,#f5cf6a);
   --slot:light-dark(#e9efeb,#1a3426);
   --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -49,7 +51,7 @@ p{margin:0}
 .btn:hover{transform:translateY(-1px)}
 .btn .ico{width:17px;height:17px}
 .btn-sm{min-height:40px;padding:8px 16px;font-size:14px}
-.btn-gold{background:var(--gold);color:#2a1d00}.btn-gold:hover{background:#f0b81d}
+.btn-gold{background:var(--gold);color:#241900;box-shadow:0 8px 20px rgba(255,198,26,.35)}.btn-gold:hover{background:#ffd54d}
 .btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-2)}
 .btn-wa{background:#1f9d55;color:#fff}
 .btn-line{background:transparent;color:var(--green);border:1.5px solid var(--green)}
@@ -59,7 +61,7 @@ p{margin:0}
 /* header */
 .top{position:sticky;top:0;z-index:40;background:var(--green);color:#fff;border-bottom:3px solid var(--gold);padding-top:env(safe-area-inset-top)}
 :root{--hdr:#0d5c33}
-.top{background:#0d5c33}
+.top{background:#04301f}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:66px;position:relative}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo img{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--gold)}
@@ -73,7 +75,7 @@ p{margin:0}
 .burger .ico{width:22px;height:22px}
 
 /* hero */
-.hero{background:linear-gradient(125deg,var(--deep),#0d5c33 55%,#14814a);color:#fff;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#04301f,#08703f 60%,#0fa055);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1.2px,transparent 1.3px);background-size:24px 24px}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,60px);align-items:center;padding-block:clamp(40px,6vw,72px)}
 .hero.slim .wrap{grid-template-columns:1fr;padding-block:clamp(36px,5vw,56px)}
@@ -241,7 +243,7 @@ tr:last-child td{border-bottom:0}
 .faq summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
 .faq details[open] summary::after{content:"−"}
 .faq details p{color:var(--muted);padding-bottom:14px}
-.cta-band{background:linear-gradient(110deg,#0d5c33,#14814a);color:#fff;border-radius:26px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.cta-band{background:linear-gradient(120deg,#04301f,#08703f);color:#fff;border-radius:26px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
 .cta-band h2{font-size:clamp(22px,3vw,30px)}
 .cta-band p{color:rgba(255,255,255,.88);margin-top:6px}
 
@@ -262,7 +264,7 @@ tr:last-child td{border-bottom:0}
   .hero .wrap,.pay,.report{grid-template-columns:1fr}
   .cols4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .burger{display:grid;place-items:center}
-  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#0d5c33;padding:8px 16px 14px;border-bottom:3px solid var(--gold)}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#04301f;padding:8px 16px 14px;border-bottom:3px solid var(--gold)}
   .nav.open{display:flex}
   .top .btn-sm{margin-left:auto}
   .foot .wrap{grid-template-columns:1fr 1fr}
@@ -276,3 +278,48 @@ tr:last-child td{border-bottom:0}
   .lb-p,.lb-n{top:auto;bottom:-6px;transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== halaman Donasi (langsung pilih) ===== */
+.give{background:radial-gradient(120% 90% at 85% 0%,#12a35c 0%,transparent 55%),linear-gradient(160deg,#04301f 0%,#065a34 70%,#08703f 100%);color:#fff;padding-block:clamp(28px,5vw,56px) clamp(36px,6vw,64px)}
+.give-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.give-head h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin-bottom:12px}
+.give-head h1::after{content:"";display:block;width:64px;height:6px;border-radius:6px;background:var(--gold);margin-top:14px}
+.give-head p{font-size:clamp(16px,1.8vw,19px);color:rgba(255,255,255,.9);max-width:40ch}
+.give-head p b{color:var(--gold)}
+.month{margin-top:22px;max-width:420px}
+.month .bar{background:rgba(255,255,255,.18);margin-bottom:8px}
+.month span{font-size:14px;color:rgba(255,255,255,.85)}
+.month span b{color:#fff}
+.picker{background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(18px,2.6vw,28px);box-shadow:0 30px 70px rgba(0,0,0,.3);display:grid;gap:16px}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:14px;padding:4px;overflow-x:auto}
+.seg button{flex:1 0 auto;font:600 14px var(--font);min-height:42px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-checked=true]{background:var(--deep);color:var(--gold);box-shadow:0 4px 12px rgba(4,48,31,.25)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{position:relative;display:grid;gap:2px;text-align:left;font-family:var(--font);padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .12s,border-color .12s}
+.opt:hover{border-color:var(--green-2);transform:translateY(-2px)}
+.opt b{font-size:16px}
+.opt span{font-size:14px;color:var(--muted)}
+.opt em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--coral);border-radius:999px;padding:2px 8px;justify-self:start;margin-top:4px}
+.opt[aria-checked=true]{background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:0 10px 24px rgba(4,48,31,.3)}
+.opt[aria-checked=true] span{color:var(--gold)}
+.custom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.custom .stepper button{width:42px;height:42px}
+.custom .stepper output{font-size:26px}
+.paybar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--gold-soft);border-radius:18px;padding:14px 16px}
+.paybar span{display:block;font-size:13px;color:var(--gold-ink);font-weight:600}
+.paybar b{font-size:clamp(26px,3.4vw,34px);font-weight:800;color:var(--ink);line-height:1.1}
+.paybar .btn{min-height:52px;font-size:16px}
+.fine{font-size:13px;color:var(--muted)}
+.fine a{color:var(--green-2)}
+.inp{font:400 16px var(--font);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.tile.link{text-decoration:none;border:2px solid transparent;transition:border-color .15s,transform .15s}
+.tile.link:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tile.link b::after{content:" →";color:var(--coral)}
+.amt b{font-size:28px}
+@media (max-width:960px){.give-in{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paybar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 10px 30px rgba(0,0,0,.18);flex-wrap:wrap}
+  .paybar .btn{flex:1}
+}
+@media (max-width:600px){.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{min-height:40px}}

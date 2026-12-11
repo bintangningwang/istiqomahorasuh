@@ -16,7 +16,6 @@ window.CFG = {
   periode: [                // pilihan lama pembayaran
     { id: "sekali", label: "Sekali", bulan: 1, ket: "infak satu kali" },
     { id: "bulanan", label: "Tiap bulan", bulan: 1, ket: "dibayar setiap bulan" },
-    { id: "3", label: "3 bulan", bulan: 3, ket: "sekali bayar untuk 3 bulan" },
     { id: "6", label: "6 bulan", bulan: 6, ket: "sekali bayar untuk 6 bulan" },
     { id: "12", label: "12 bulan", bulan: 12, ket: "sekali bayar untuk 12 bulan" }
   ],

@@ -3,10 +3,10 @@ PANDUAN WEBSITE — PONDOK PESANTREN AL-ISTIQOMAH PURWOJATI
 ==========================================================
 
 ISI FOLDER
-  index.html        Beranda
+  index.html        Halaman Donasi (langsung pilih lembar → bayar QRIS)
   santri.html       Data santri per jenjang (angka rekap, tanpa nama)
   galeri.html       Galeri kegiatan
-  asuh.html         Program Orang Tua Asuh (lembar Rp50.000, bayar QRIS/transfer, laporan)
+  asuh.html         Laporan, aturan program, dan daftar santri asuh
   assets/config.js  <- PENGATURAN: WA admin, QRIS, rekening, harga lembar, sumber data
   assets/site.js    Header, footer, fungsi bersama (tidak perlu diubah)
   assets/style.css  Tampilan
