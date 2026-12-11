@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orang Tua Asuh | Pondok Pesantren Al-Istiqomah Purwojati</title>
+<meta name="claude:search" content="Website pondok pesantren dengan program orang tua asuh santri, galeri kegiatan, dan rekap data santri per jenjang. Pengunjung melihat papan lembar asuh bulan ini, memilih jumlah lembar infak, lalu membayar lewat QRIS dan mengabari admin di WhatsApp. Bernuansa hijau dan emas, mirip halaman donasi atau sponsor anak asuh.">
+<meta name="description" content="Program orang tua asuh santri Al-Istiqomah Purwojati: 1 lembar Rp50.000, 9 lembar menanggung 1 santri. Bayar lewat QRIS, kabari admin lewat WhatsApp.">
+<meta property="og:title" content="Orang Tua Asuh | Pondok Pesantren Al-Istiqomah Purwojati">
+<meta property="og:description" content="Program orang tua asuh santri Al-Istiqomah Purwojati: 1 lembar Rp50.000, 9 lembar menanggung 1 santri. Bayar lewat QRIS, kabari admin lewat WhatsApp.">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#0d5c33">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="asuh">
+<div id="site-header"></div>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><svg class="ico"><use href="#i-heart"/></svg>Program Orang Tua Asuh Santri</span>
+      <h1>1 lembar <em id="hL">Rp50.000</em>.<br>9 lembar menanggung 1 santri.</h1>
+      <p class="lead">Ambil berapa pun lembar asuh yang Anda mampu. Seluruh infak yang terkumpul setiap bulan dibagi rata untuk kebutuhan semua santri asuh di Pondok Pesantren Al-Istiqomah Purwojati.</p>
+      <div class="figs">
+        <div class="fig-n"><b class="num" id="fAsuh">–</b><span>santri asuh</span></div>
+        <div class="fig-n"><b class="num" id="fLembar">–</b><span>lembar bulan ini</span></div>
+        <div class="fig-n"><b class="num" id="fKurang">–</b><span>lembar lagi</span></div>
+      </div>
+      <div class="ctas"><a class="btn btn-gold" href="#bayar"><svg class="ico"><use href="#i-heart"/></svg>Ambil Lembar Asuh</a><a class="btn btn-ghost" href="#aturan">Aturan program</a></div>
+    </div>
+    <div class="board" aria-label="Papan lembar asuh bulan ini">
+      <div class="board-h"><div><b id="bTitle">Lembar asuh bulan ini</b><span id="bSub">Memuat…</span></div><span class="board-pct num" id="bPct">0%</span></div>
+      <div class="bar"><i id="bBar"></i></div>
+      <div class="lgrid" id="lgrid"></div>
+      <div class="board-f"><span>Per santri bulan ini <b class="num" id="bPer">–</b></span><span>Dana umum <b class="num" id="bUmum">–</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BAYAR -->
+<section class="band" id="bayar">
+  <div class="wrap">
+    <div class="head"><div><h2>Ambil lembar asuh</h2><p>Pilih jumlah lembar dan lama pembayaran, lalu bayar lewat QRIS atau transfer.</p></div></div>
+    <div class="pay">
+      <div>
+        <span class="lbl" id="lblL">Jumlah lembar</span>
+        <div class="stepper" role="group" aria-labelledby="lblL">
+          <button type="button" id="lMin" aria-label="Kurangi lembar">−</button>
+          <output id="lOut" aria-live="polite">1</output>
+          <button type="button" id="lPlus" aria-label="Tambah lembar">+</button>
+          <span>lembar</span>
+        </div>
+        <div class="quick" id="quick"></div>
+        <div class="mini" id="mini" aria-hidden="true"></div>
+        <span class="lbl" style="margin-top:22px">Lama pembayaran</span>
+        <div class="chips" id="per" role="radiogroup" aria-label="Lama pembayaran"></div>
+      </div>
+      <div class="out">
+        <span class="lbl2" id="oLbl">Total infak</span>
+        <b class="total num" id="oTotal">Rp50.000</b>
+        <p id="oKet"></p>
+        <p id="oShare" style="color:var(--muted)"></p>
+        <button class="btn btn-gold" type="button" id="goPay" style="margin-top:6px"><svg class="ico"><use href="#i-heart"/></svg>Bayar sekarang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA -->
+<section class="band white">
+  <div class="wrap">
+    <div class="head"><div><h2>Cukup tiga langkah</h2></div></div>
+    <div class="cols3">
+      <div class="tile"><span class="big">Pilih</span><b>Jumlah lembar</b><p>1 lembar Rp50.000. Ambil sekali saja atau rutin, sesuai kemampuan.</p></div>
+      <div class="tile"><span class="big">Scan</span><b>QRIS atau transfer</b><p>Bayar lewat aplikasi bank atau dompet digital apa pun, ke rekening khusus program atas nama yayasan.</p></div>
+      <div class="tile"><span class="big">Kabari</span><b>Lewat WhatsApp</b><p>Tekan "Saya sudah bayar", lampirkan bukti, kirim. Admin akan membalas dan mencatat infak Anda.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SANTRI ASUH -->
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Santri asuh</h2><p>Nama ditampilkan sebagai nama samaran untuk menjaga privasi santri. Infak dibagi rata ke semua santri berikut.</p></div></div>
+    <p class="sample" hidden style="margin-bottom:18px">Data santri dan laporan di halaman ini masih contoh.</p>
+    <div class="sgrid" id="sgrid"><p class="state">Memuat…</p></div>
+  </div>
+</section>
+
+<!-- LAPORAN -->
+<section class="band white" id="laporan">
+  <div class="wrap">
+    <div class="head"><div><h2>Laporan bulanan</h2><p>Infak terkumpul, bagian tiap santri, dan dana umum setiap bulan.</p></div></div>
+    <div class="report">
+      <div class="sum" id="sum"></div>
+      <div class="scroll"><table><thead><tr><th>Bulan</th><th class="r">Terkumpul</th><th class="r">Lembar</th><th class="r">Santri</th><th class="r">Per santri</th><th class="r">Dana umum</th></tr></thead><tbody id="lap"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ATURAN -->
+<section class="band" id="aturan">
+  <div class="wrap">
+    <div class="head"><div><h2>Aturan program</h2></div></div>
+    <ol class="rules" id="rules"></ol>
+  </div>
+</section>
+
+<!-- TANYA JAWAB -->
+<section class="band white" id="tanya">
+  <div class="wrap">
+    <div class="head"><div><h2>Tanya jawab</h2></div></div>
+    <div class="faq">
+      <details><summary>Apakah saya bisa memilih santri tertentu?</summary><p>Tidak. Supaya adil dan sederhana, semua infak dikumpulkan lalu dibagi rata ke seluruh santri asuh setiap bulan.</p></details>
+      <details><summary>Bolehkah infak sekali saja?</summary><p>Boleh. Pilih "Sekali" pada lama pembayaran. Infak Anda dihitung untuk bulan berjalan.</p></details>
+      <details><summary>Bagaimana kalau saya bayar 6 atau 12 bulan sekaligus?</summary><p>Infak Anda dibagi ke bulan-bulan yang Anda bayar. Misalnya 2 lembar untuk 6 bulan, maka setiap bulan tercatat 2 lembar atas nama Anda.</p></details>
+      <details><summary>Supaya tidak lupa membayar tiap bulan?</summary><p>Atur transfer terjadwal (autodebet) di aplikasi bank Anda, cukup sekali. Panduannya ada di layar pembayaran.</p></details>
+      <details><summary>Bagaimana jika ingin berhenti?</summary><p>Cukup kabari admin lewat WhatsApp. Tidak ada ikatan.</p></details>
+      <details><summary>Saya sudah transfer tapi lupa mengabari?</summary><p>Tidak apa-apa. Infak tetap dihitung dalam dana bulan berjalan. Kabari admin bila ingin namanya tercatat.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT" hidden>
+  <div class="sheet">
+    <div class="sheet-h"><b id="mT">Pembayaran</b><button class="x" type="button" id="mX" aria-label="Tutup">×</button></div>
+    <div class="sheet-b" id="mB"></div>
+  </div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const { C, $, $$, esc, rp, num, NEED, load, hitung, bulanIni, bulanLabel, lembarGrid } = APP;
+  const H = C.hargaLembar, L = C.lembarPerSantri;
+  $("#hL").textContent = rp(H);
+
+  /* ----- aturan ----- */
+  const RULES = [
+    `Dana program ini adalah <b>infak/sedekah</b>, bukan zakat.`,
+    `1 lembar asuh <b>${rp(H)}</b>. Kebutuhan 1 santri <b>${L} lembar (${rp(NEED)}) per bulan</b>. Anda boleh mengambil berapa pun lembar.`,
+    `Pembayaran bisa <b>sekali, tiap bulan, atau 3, 6, 12 bulan</b> sekaligus, lewat QRIS atau transfer ke rekening khusus program atas nama yayasan, terpisah dari rekening operasional pondok.`,
+    `Seluruh infak yang terkumpul setiap bulan <b>dibagi rata</b> ke semua santri asuh. Pembayaran di muka dibagi ke bulan-bulan yang dibayar.`,
+    `Bila infak melebihi kebutuhan, kelebihannya masuk <b>Dana Umum Program</b> untuk subsidi santri lain atau santri asuh baru.`,
+    `Bila santri asuh lulus atau berhenti, infak tetap berjalan untuk santri asuh lainnya.`,
+    `Santri asuh dipilih pengurus berdasarkan kriteria <b>yatim, dhuafa, atau kebutuhan biaya</b>. Identitas santri dijaga, dan fotonya hanya tampil dengan izin wali.`,
+    `Laporan dana diperbarui setiap bulan di halaman ini. Informasi resmi hanya dari website ini dan WhatsApp admin resmi. Kami tidak pernah meminta transfer melalui nomor lain.`
+  ];
+  $("#rules").innerHTML = RULES.map(r => `<li><span>${r}</span></li>`).join("");
+
+  /* ----- kalkulator ----- */
+  let n = 1, per = C.periode[1].id;
+  const P = () => C.periode.find(p => p.id === per);
+  $("#quick").innerHTML = [1, 3, 5, 9, 18].map(q => `<button type="button" data-q="${q}">${q} lembar${q % L === 0 ? ` · ${q / L} santri` : ""}</button>`).join("");
+  $("#per").innerHTML = C.periode.map(p => `<button class="chip" type="button" role="radio" data-p="${esc(p.id)}">${esc(p.label)}</button>`).join("");
+  function draw() {
+    const p = P(), total = n * H * p.bulan;
+    $("#lOut").textContent = n;
+    $("#mini").innerHTML = Array.from({ length: Math.min(n, 27) }, () => "<i></i>").join("") + (n > 27 ? `<small>+${n - 27}</small>` : "");
+    $$("#per .chip").forEach(b => { const on = b.dataset.p === per; b.setAttribute("aria-pressed", on); b.setAttribute("aria-checked", on); });
+    $("#oLbl").textContent = p.id === "bulanan" ? "Infak per bulan" : "Total infak";
+    $("#oTotal").textContent = rp(total);
+    $("#oKet").innerHTML = `${n} lembar × ${rp(H)}${p.bulan > 1 ? ` × ${p.bulan} bulan` : ""} <span style="color:var(--muted)">(${esc(p.ket)})</span>`;
+    const share = n / L;
+    $("#oShare").textContent = share >= 1
+      ? `Setara menanggung ${Number.isInteger(share) ? share : share.toFixed(1).replace(".", ",")} santri per bulan.`
+      : `Setara ${n}/${L} kebutuhan satu santri per bulan.`;
+  }
+  $("#lMin").onclick = () => { n = Math.max(1, n - 1); draw(); };
+  $("#lPlus").onclick = () => { n = Math.min(99, n + 1); draw(); };
+  $("#quick").onclick = e => { const b = e.target.closest("[data-q]"); if (b) { n = +b.dataset.q; draw(); } };
+  $("#per").onclick = e => { const b = e.target.closest("[data-p]"); if (b) { per = b.dataset.p; draw(); } };
+  draw();
+
+  /* ----- modal bayar ----- */
+  const modal = $("#modal"); let lastF = null;
+  const close = () => { modal.hidden = true; document.body.style.overflow = ""; lastF && lastF.focus(); };
+  $("#mX").onclick = close;
+  modal.addEventListener("click", e => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) close(); });
+
+  $("#goPay").onclick = () => {
+    lastF = document.activeElement;
+    const p = P(), total = n * H * p.bulan;
+    const waMsg = nama => `Assalamu'alaikum. Saya sudah membayar infak Orang Tua Asuh.\n${nama ? `Nama: ${nama}\n` : ""}Jumlah: ${n} lembar (${rp(n * H)}/bulan)\nLama: ${p.label}${p.bulan > 1 ? ` (${p.bulan} bulan)` : ""}\nTotal dibayar: ${rp(total)}\nBukti pembayaran saya lampirkan.`;
+    $("#mB").innerHTML = `
+      <div class="step"><span>1</span><div><b>Total yang dibayar</b>
+        <div class="amt"><div><b class="num">${rp(total)}</b><div style="font-size:13px;color:var(--muted)">${n} lembar · ${esc(p.label)}</div></div><button class="copybtn" type="button" data-copy="${total}">Salin</button></div></div></div>
+      <div class="step"><span>2</span><div><b>Scan QRIS</b><span style="font-size:13.5px;color:var(--muted)">Bisa dari aplikasi bank atau dompet digital apa pun. Masukkan nominal di atas.</span>
+        ${C.qris ? `<div class="qris"><img src="${esc(C.qris)}" alt="QRIS program orang tua asuh" width="240" height="280"></div>` : ""}
+        <b style="font-size:14px">Atau transfer ke rekening program</b>
+        <div class="acc"><div><span>${esc(C.bank)} · a.n. ${esc(C.namaRekening)}</span><b class="num">${esc(C.rekening)}</b></div><button class="copybtn" type="button" data-copy="${esc(String(C.rekening).replace(/\s/g, ""))}">Salin</button></div>
+        <p class="warn">Pastikan nama penerima yang tampil adalah <b>${esc(C.namaRekening)}</b>.</p>
+        ${p.id === "bulanan" ? `<details class="tip"><summary>Atur transfer otomatis tiap bulan (sekali saja)</summary><ol>
+          <li>Buka aplikasi m-banking, pilih menu <b>Transfer</b>.</li>
+          <li>Pilih <b>Transfer Terjadwal / Berulang / Autodebet</b> (nama menu berbeda tiap bank).</li>
+          <li>Masukkan rekening program di atas dan nominal ${rp(n * H)}.</li>
+          <li>Pilih frekuensi <b>bulanan</b>, misalnya setiap tanggal 1, lalu simpan.</li></ol></details>` : ""}
+      </div></div>
+      <div class="step"><span>3</span><div><b>Kabari admin</b>
+        <div class="field"><label for="nm">Nama untuk dicatat (boleh dikosongkan)</label><input id="nm" autocomplete="name" placeholder="Hamba Allah"></div>
+        ${C.waAdmin ? `<a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Saya sudah bayar</a>` : `<p class="warn">Nomor WhatsApp admin belum diatur di <b>assets/config.js</b>.</p>`}
+        ${C.waGrup ? `<a class="btn btn-line" href="${esc(C.waGrup)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Gabung grup pengingat bulanan</a>` : ""}
+      </div></div>`;
+    const setWa = () => { const b = $("#waBtn"); if (b) b.href = `https://wa.me/${C.waAdmin}?text=${encodeURIComponent(waMsg($("#nm").value.trim()))}`; };
+    $("#nm").addEventListener("input", setWa); setWa();
+    modal.hidden = false; document.body.style.overflow = "hidden";
+    setTimeout(() => $("#mX").focus(), 30);
+  };
+
+  /* ----- data ----- */
+  Promise.all([load("santriAsuh"), load("laporan")]).then(([sa, lp]) => {
+    const santri = sa.filter(s => (s.aktif || "ya").toLowerCase() !== "tidak");
+    const h = bulanIni(lp, santri.length);
+    $("#fAsuh").textContent = santri.length;
+    $("#fLembar").textContent = h.lembar;
+    $("#fKurang").textContent = Math.max(0, h.target - h.lembar);
+    $("#bTitle").textContent = "Lembar asuh " + bulanLabel(h.bulan);
+    $("#bSub").textContent = `${Math.min(h.lembar, h.target)} dari ${h.target} lembar terpenuhi${h.isNow ? "" : " (laporan terakhir)"}`;
+    $("#bPct").textContent = h.pct + "%";
+    requestAnimationFrame(() => $("#bBar").style.width = h.pct + "%");
+    $("#bPer").textContent = rp(h.perSantri);
+    $("#bUmum").textContent = rp(h.danaUmum);
+    lembarGrid($("#lgrid"), h, santri);
+    $("#sgrid").innerHTML = santri.length ? santri.map(s => `<article class="sc"><span class="code">${esc(s.kode)}</span><h3>${esc(s.nama)}</h3><span class="lvl">${esc(s.jenjang)}${s.kelas ? " · " + esc(s.kelas) : ""}</span>${s.keterangan ? `<p class="note">${esc(s.keterangan)}</p>` : ""}<div class="share"><span>Bagian ${esc(bulanLabel(h.bulan))}</span><b class="num">${rp(h.perSantri)}</b></div></article>`).join("") : `<p class="state">Belum ada santri asuh.</p>`;
+    const rows = [...lp].sort((a, b) => String(b.bulan).localeCompare(String(a.bulan))).map(r => hitung(r, santri.length));
+    $("#lap").innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(bulanLabel(r.bulan))}</td><td class="r num">${rp(r.terkumpul)}</td><td class="r num">${r.lembar}</td><td class="r num">${r.n}</td><td class="r num">${rp(r.perSantri)}</td><td class="r num">${rp(r.danaUmum)}</td></tr>`).join("") : `<tr><td colspan="6">Belum ada laporan.</td></tr>`;
+    const tin = rows.reduce((a, r) => a + r.terkumpul, 0), tum = rows.reduce((a, r) => a + r.danaUmum, 0);
+    $("#sum").innerHTML = `<div><span>Total infak terkumpul</span><b class="num">${rp(tin)}</b></div><div><span>Total dana umum</span><b class="num">${rp(tum)}</b></div><div><span>Kebutuhan per bulan (${santri.length} santri)</span><b class="num">${rp(santri.length * NEED)}</b></div>`;
+  }).catch(() => { $("#sgrid").innerHTML = `<p class="state">Data belum bisa dimuat.</p>`; $("#bSub").textContent = "Data belum bisa dimuat."; });
+}
+</script>
+</body>
+</html>

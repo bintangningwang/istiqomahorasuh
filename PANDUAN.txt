@@ -1,0 +1,38 @@
+PANDUAN WEBSITE — PONDOK PESANTREN AL-ISTIQOMAH PURWOJATI
+(Orang Tua Asuh · Data Santri · Galeri)
+==========================================================
+
+ISI FOLDER
+  index.html        Beranda
+  santri.html       Data santri per jenjang (angka rekap, tanpa nama)
+  galeri.html       Galeri kegiatan
+  asuh.html         Program Orang Tua Asuh (lembar Rp50.000, bayar QRIS/transfer, laporan)
+  assets/config.js  <- PENGATURAN: WA admin, QRIS, rekening, harga lembar, sumber data
+  assets/site.js    Header, footer, fungsi bersama (tidak perlu diubah)
+  assets/style.css  Tampilan
+  data/*.csv        Data CONTOH (dipakai sebelum Google Sheets tersambung)
+  img/logo.png      Logo
+  img/qris-contoh.svg  QRIS CONTOH (bukan untuk pembayaran)
+  img/galeri/       Taruh foto kegiatan di sini
+
+SEBELUM ONLINE
+  1. assets/config.js:
+       waAdmin      nomor WA admin, format 628xxxxxxxxxx
+       rekening, bank, namaRekening   rekening KHUSUS program atas nama yayasan
+       qris         ganti "img/qris-contoh.svg" dengan QRIS asli, mis. "img/qris.png"
+                    (upload gambarnya ke folder img)
+       waGrup       link undangan grup/saluran WA pengingat (opsional)
+  2. Siapkan Google Sheets dari "Spreadsheet Admin Al-Istiqomah.xlsx"
+     (langkahnya di tab Panduan), publikasikan 4 tab emas sebagai CSV,
+     tempel link-nya di config.js bagian data, lalu ubah dataContoh: false.
+
+FOTO GALERI
+  Kecilkan dulu (lebar ±1200 px), upload ke img/galeri/, lalu tulis
+  alamatnya (mis. img/galeri/kajian.jpg) di kolom foto tab Galeri.
+
+UPLOAD KE GITHUB (repo: istiqomahorasuh)
+  1. Buka github.com/bintangningwang/istiqomahorasuh → Add file → Upload files.
+  2. Seret SEMUA isi folder ini (assets, data, img, 4 file .html, PANDUAN.txt).
+  3. Commit changes.
+  4. Settings → Pages → Branch: main, /(root) → Save.
+  5. Buka https://bintangningwang.github.io/istiqomahorasuh/ setelah 1–3 menit.

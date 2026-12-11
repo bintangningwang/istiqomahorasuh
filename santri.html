@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Santri | Pondok Pesantren Al-Istiqomah Purwojati</title>
+<meta name="claude:search" content="Website pondok pesantren dengan program orang tua asuh santri, galeri kegiatan, dan rekap data santri per jenjang. Pengunjung melihat papan lembar asuh bulan ini, memilih jumlah lembar infak, lalu membayar lewat QRIS dan mengabari admin di WhatsApp. Bernuansa hijau dan emas, mirip halaman donasi atau sponsor anak asuh.">
+<meta name="description" content="Rekap jumlah santri Pondok Pesantren Al-Istiqomah Purwojati per jenjang: TA, MI, Mutawasithoh, dan Tsanawiyah.">
+<meta property="og:title" content="Data Santri | Pondok Pesantren Al-Istiqomah Purwojati">
+<meta property="og:description" content="Rekap jumlah santri Pondok Pesantren Al-Istiqomah Purwojati per jenjang: TA, MI, Mutawasithoh, dan Tsanawiyah.">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#0d5c33">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="santri">
+<div id="site-header"></div>
+<main>
+<section class="hero slim">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Data Santri</span>
+      <h1>Santri per jenjang</h1>
+      <p class="lead">Rekap jumlah santri yang sedang belajar di Pondok Pesantren Al-Istiqomah, dari Taman Anak hingga Tsanawiyah. Untuk menjaga privasi, yang ditampilkan hanya angka, tanpa nama santri.</p>
+      <div class="figs" style="max-width:620px;margin-bottom:0">
+        <div class="fig-n"><b class="num" id="fTotal">–</b><span>total santri</span></div>
+        <div class="fig-n"><b class="num" id="fPa">–</b><span>putra</span></div>
+        <div class="fig-n"><b class="num" id="fPi">–</b><span>putri</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="sample" hidden style="margin-bottom:18px">Angka di halaman ini masih contoh.</p>
+    <div class="cols4" id="jgrid"><p class="state">Memuat data…</p></div>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="wrap">
+    <div class="head"><div><h2>Rincian per kelas</h2></div></div>
+    <div class="scroll"><table><thead><tr><th>Jenjang</th><th>Kelas</th><th class="r">Putra</th><th class="r">Putri</th><th class="r">Jumlah</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="cta-band" style="margin-top:32px">
+      <div><h2><span id="asuhN">Beberapa</span> santri asuh membutuhkan dukungan bulanan</h2><p>Infak Anda dibagi rata untuk menanggung kebutuhan bulanan santri asuh.</p></div>
+      <a class="btn btn-gold" href="asuh.html"><svg class="ico"><use href="#i-heart"/></svg>Lihat program</a>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const { C, $, esc, num, load } = APP;
+  Promise.all([load("rekap"), load("santriAsuh").catch(() => [])]).then(([rk, sa]) => {
+    const asuh = sa.filter(s => (s.aktif || "ya").toLowerCase() !== "tidak");
+    const pa = rk.reduce((a, r) => a + num(r.putra), 0), pi = rk.reduce((a, r) => a + num(r.putri), 0);
+    $("#fTotal").textContent = pa + pi; $("#fPa").textContent = pa; $("#fPi").textContent = pi;
+    $("#asuhN").textContent = asuh.length;
+    const max = Math.max(1, ...rk.map(r => num(r.putra) + num(r.putri)));
+    $("#jgrid").innerHTML = C.jenjang.map(j => {
+      const rows = rk.filter(r => r.jenjang === j);
+      const a = rows.reduce((s, r) => s + num(r.putra), 0), b = rows.reduce((s, r) => s + num(r.putri), 0), t = a + b;
+      const n = asuh.filter(s => s.jenjang === j).length;
+      return `<article class="jcard" id="${esc(j)}">
+        <div><h3>${esc(j)}</h3><span class="ket">${esc(C.jenjangKet[j] || "")}</span></div>
+        <div class="jtot"><b class="num">${t}</b><span>santri · ${rows.length} kelas</span></div>
+        <div class="split" role="img" aria-label="${a} putra, ${b} putri"><i class="pa" style="width:${t ? a / t * 100 : 0}%"></i><i class="pi" style="width:${t ? b / t * 100 : 0}%"></i></div>
+        <div class="sleg"><span>Putra <b class="num">${a}</b></span><span>Putri <b class="num">${b}</b></span></div>
+        <div class="kelas">${rows.map(r => { const k = num(r.putra) + num(r.putri); return `<div class="krow"><span>${esc(r.kelas)}</span><span class="kb"><i style="width:${k / max * 100}%"></i></span><span class="num">${k}</span></div>`; }).join("")}</div>
+        ${n ? `<span class="asuhtag">${n} santri asuh</span>` : ""}
+      </article>`;
+    }).join("");
+    $("#tbody").innerHTML = rk.map(r => `<tr><td>${esc(r.jenjang)}</td><td>${esc(r.kelas)}</td><td class="r num">${num(r.putra)}</td><td class="r num">${num(r.putri)}</td><td class="r num"><b>${num(r.putra) + num(r.putri)}</b></td></tr>`).join("")
+      + `<tr><td colspan="2"><b>Total</b></td><td class="r num"><b>${pa}</b></td><td class="r num"><b>${pi}</b></td><td class="r num"><b>${pa + pi}</b></td></tr>`;
+    if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); el && el.scrollIntoView(); }
+  }).catch(() => { $("#jgrid").innerHTML = `<p class="state">Data santri belum bisa dimuat.</p>`; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galeri | Pondok Pesantren Al-Istiqomah Purwojati</title>
+<meta name="claude:search" content="Website pondok pesantren dengan program orang tua asuh santri, galeri kegiatan, dan rekap data santri per jenjang. Pengunjung melihat papan lembar asuh bulan ini, memilih jumlah lembar infak, lalu membayar lewat QRIS dan mengabari admin di WhatsApp. Bernuansa hijau dan emas, mirip halaman donasi atau sponsor anak asuh.">
+<meta name="description" content="Galeri foto kegiatan santri Pondok Pesantren Al-Istiqomah Purwojati.">
+<meta property="og:title" content="Galeri | Pondok Pesantren Al-Istiqomah Purwojati">
+<meta property="og:description" content="Galeri foto kegiatan santri Pondok Pesantren Al-Istiqomah Purwojati.">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#0d5c33">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="galeri">
+<div id="site-header"></div>
+<main>
+<section class="hero slim">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><svg class="ico"><use href="#i-img"/></svg>Galeri</span>
+      <h1>Kegiatan santri</h1>
+      <p class="lead">Dokumentasi belajar, ibadah, dan keseharian santri di Pondok Pesantren Al-Istiqomah. Klik foto untuk melihat lebih besar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="filters">
+      <span class="flabel">Kategori</span><div class="chips" id="fKat" role="toolbar" aria-label="Saring kategori"></div>
+      <span class="flabel">Jenjang</span><div class="chips" id="fJen" role="toolbar" aria-label="Saring jenjang"></div>
+    </div>
+    <div class="ggrid" id="ggrid"><p class="state">Memuat foto…</p></div>
+    <div style="display:flex;justify-content:center;margin-top:28px" id="igWrap"></div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const { C, $, esc, load, galleryGrid } = APP;
+  if (C.instagram) $("#igWrap").innerHTML = `<a class="btn btn-line" href="https://www.instagram.com/${esc(C.instagram)}/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>Foto lainnya di Instagram</a>`;
+  load("galeri").then(rows => {
+    const all = rows.map((g, i) => ({ ...g, _i: i })).sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+    const kats = ["Semua", ...new Set(all.map(g => g.kategori).filter(Boolean))];
+    const jens = ["Semua", ...C.jenjang];
+    let k = "Semua", j = "Semua";
+    const chips = (list, sel) => list.map(x => `<button class="chip" type="button" data-v="${esc(x)}" aria-pressed="${x === sel}">${esc(x)}</button>`).join("");
+    const draw = () => {
+      $("#fKat").innerHTML = chips(kats, k); $("#fJen").innerHTML = chips(jens, j);
+      galleryGrid($("#ggrid"), all.filter(g => (k === "Semua" || g.kategori === k) && (j === "Semua" || g.jenjang === j || g.jenjang === "Semua")));
+    };
+    $("#fKat").onclick = e => { const b = e.target.closest(".chip"); if (b) { k = b.dataset.v; draw(); } };
+    $("#fJen").onclick = e => { const b = e.target.closest(".chip"); if (b) { j = b.dataset.v; draw(); } };
+    draw();
+  }).catch(() => { $("#ggrid").innerHTML = `<p class="state">Galeri belum bisa dimuat.</p>`; });
+}
+</script>
+</body>
+</html>
